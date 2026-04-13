@@ -39,6 +39,8 @@ export function AuthModal({ isOpen, onClose, message, onSuccess }: AuthModalProp
         throw new Error('Please complete the security verification.')
       }
 
+      // The demo separates sign-up from verification to mirror a more realistic
+      // onboarding flow and explain why reviews require verified accounts.
       await signup(email, password)
       setMode('verify')
       setIsVerified(false)
@@ -78,6 +80,8 @@ export function AuthModal({ isOpen, onClose, message, onSuccess }: AuthModalProp
   }
 
   const handleSimulateEmailVerification = () => {
+    // For presentation purposes, verification is simulated locally instead of
+    // relying on an external email provider.
     verifyEmail(email)
     setMode('login')
     setEmail('')
@@ -143,7 +147,7 @@ export function AuthModal({ isOpen, onClose, message, onSuccess }: AuthModalProp
               onSubmit={mode === 'login' ? handleLogin : handleSignup}
               className="space-y-4"
             >
-              {/* Contextual message */}
+              {/* Contextual prompts explain why auth was required at that moment. */}
               {message && (
                 <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg">
                   <p className="text-xs text-blue-700 font-medium">{message}</p>
@@ -192,7 +196,7 @@ export function AuthModal({ isOpen, onClose, message, onSuccess }: AuthModalProp
                 </div>
               )}
 
-              {/* CAPTCHA */}
+              {/* A lightweight human check reduces spammy demo submissions. */}
               <div>
                 <p className="text-sm font-semibold text-slate-700 mb-2">
                   Human Verification <span className="text-[#b91c1c]">*</span>

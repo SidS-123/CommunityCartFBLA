@@ -6,7 +6,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Business, ProductOrService } from '@/lib/data'
 import Image from 'next/image'
 
-// Discount badge component
+// This badge centralizes promotional styling so products and services share a
+// consistent visual language inside the spotlight modal.
 function DiscountBadge({ discount }: { discount: ProductOrService['discount'] }) {
   if (!discount) return null
   
@@ -44,7 +45,8 @@ function DiscountBadge({ discount }: { discount: ProductOrService['discount'] })
   )
 }
 
-// Product/Service image carousel component
+// Each product/service card gets its own carousel so the detail view supports
+// richer merchandising than a static summary card.
 function ItemImageCarousel({ item }: { item: ProductOrService }) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const [imgError, setImgError] = useState<Record<number, boolean>>({})
@@ -138,6 +140,8 @@ export function BusinessSpotlightModal({
   const [activeImageIndex, setActiveImageIndex] = useState(0)
 
   useEffect(() => {
+    // Lock background scrolling while the modal is open to keep focus on the
+    // selected business experience.
     if (isOpen) {
       document.body.style.overflow = 'hidden'
     } else {
@@ -149,6 +153,7 @@ export function BusinessSpotlightModal({
   }, [isOpen])
 
   useEffect(() => {
+    // Reset the gallery when the user switches to a different business.
     setActiveImageIndex(0)
   }, [business?.id])
 

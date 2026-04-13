@@ -44,6 +44,8 @@ export function ReviewFormDialog({ isOpen, onClose, onSubmit, businessName }: Re
 
     setIsSubmitting(true)
 
+    // Title and body are combined into one stored comment so the review model
+    // stays simple while the form still feels polished to the user.
     const newReview: Review = {
       user: userName,
       comment: `${title}\n\n${comment}`,
@@ -179,6 +181,8 @@ export function ReviewFormDialog({ isOpen, onClose, onSubmit, businessName }: Re
 
             {/* Human Verification — always visible, gates the submit button */}
             <div>
+              {/* Verification is always visible so users understand why the
+                  submit button is gated before they reach the end of the form. */}
               <p className="text-sm font-semibold text-slate-700 mb-2">
                 Human Verification <span className="text-[#b91c1c]">*</span>
               </p>
