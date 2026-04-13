@@ -19,7 +19,7 @@ function DiscountBadge({ discount }: { discount: ProductOrService['discount'] })
       case 'special':
         return 'bg-emerald-500 text-white'
       default:
-        return 'bg-slate-500 text-white'
+        return 'bg-zinc-700 text-zinc-100'
     }
   }
 
@@ -55,15 +55,15 @@ function ItemImageCarousel({ item }: { item: ProductOrService }) {
   const hasError = imgError[currentIndex]
 
   return (
-    <div className="relative w-full h-36 rounded-lg overflow-hidden bg-slate-100 group">
+    <div className="relative h-36 w-full overflow-hidden rounded-lg border border-border bg-secondary group">
       {hasError ? (
-        <div className="w-full h-full flex flex-col items-center justify-center bg-slate-100 gap-1">
-          <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center">
-            <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+        <div className="flex h-full w-full flex-col items-center justify-center gap-1 bg-secondary">
+          <div className="flex h-8 w-8 items-center justify-center rounded-full bg-muted">
+            <svg className="h-4 w-4 text-muted-foreground" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
-          <span className="text-xs text-slate-400">{item.name}</span>
+          <span className="text-xs text-muted-foreground">{item.name}</span>
         </div>
       ) : (
         <Image
@@ -108,7 +108,7 @@ function ItemImageCarousel({ item }: { item: ProductOrService }) {
                   e.stopPropagation()
                   setCurrentIndex(i)
                 }}
-                className={`h-1.5 rounded-full transition-all ${i === currentIndex ? 'w-3 bg-white' : 'w-1.5 bg-white/60'}`}
+                className={`h-1.5 rounded-full transition-all ${i === currentIndex ? 'w-3 bg-foreground' : 'w-1.5 bg-foreground/45'}`}
                 aria-label={`Go to image ${i + 1}`}
               />
             ))}
@@ -173,7 +173,7 @@ export function BusinessSpotlightModal({
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
           style={{
-            background: 'rgba(0, 0, 0, 0.5)',
+            background: 'rgba(0, 0, 0, 0.85)',
             backdropFilter: 'blur(4px)',
             WebkitBackdropFilter: 'blur(4px)',
           }}
@@ -185,11 +185,11 @@ export function BusinessSpotlightModal({
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
             transition={{ type: 'spring', damping: 20, stiffness: 300 }}
-            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-border bg-card text-card-foreground shadow-2xl"
             style={{ boxShadow: '0 20px 60px rgba(185, 28, 28, 0.15)' }}
           >
             {hasImages && (
-              <div className="relative w-full h-64 overflow-hidden rounded-t-2xl bg-slate-100">
+              <div className="relative h-64 w-full overflow-hidden rounded-t-2xl bg-secondary">
                 <Image
                   src={images[activeImageIndex]}
                   alt={`${business.name} photo ${activeImageIndex + 1}`}
@@ -203,17 +203,17 @@ export function BusinessSpotlightModal({
                   <>
                     <button
                       onClick={() => setActiveImageIndex((i) => (i - 1 + images.length) % images.length)}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-colors"
+                      className="absolute top-1/2 left-3 -translate-y-1/2 rounded-full border border-border bg-card/95 p-2 shadow transition-colors hover:bg-muted"
                       aria-label="Previous image"
                     >
-                      <ChevronLeft className="h-4 w-4 text-slate-800" />
+                      <ChevronLeft className="h-4 w-4 text-foreground" />
                     </button>
                     <button
                       onClick={() => setActiveImageIndex((i) => (i + 1) % images.length)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-colors"
+                      className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full border border-border bg-card/95 p-2 shadow transition-colors hover:bg-muted"
                       aria-label="Next image"
                     >
-                      <ChevronRight className="h-4 w-4 text-slate-800" />
+                      <ChevronRight className="h-4 w-4 text-foreground" />
                     </button>
                   </>
                 )}
@@ -224,7 +224,7 @@ export function BusinessSpotlightModal({
                       <button
                         key={i}
                         onClick={() => setActiveImageIndex(i)}
-                        className={`h-2 rounded-full transition-all ${i === activeImageIndex ? 'w-5 bg-white' : 'w-2 bg-white/60'}`}
+                        className={`h-2 rounded-full transition-all ${i === activeImageIndex ? 'w-5 bg-foreground' : 'w-2 bg-foreground/45'}`}
                         aria-label={`Go to image ${i + 1}`}
                       />
                     ))}
@@ -233,22 +233,24 @@ export function BusinessSpotlightModal({
 
                 <button
                   onClick={onClose}
-                  className="absolute top-3 right-3 p-2 bg-white/80 hover:bg-white rounded-full shadow transition-colors"
+                  className="absolute top-3 right-3 rounded-full border border-border bg-card/95 p-2 shadow transition-colors hover:bg-muted"
                   aria-label="Close modal"
                 >
-                  <X className="h-4 w-4 text-slate-800" />
+                  <X className="h-4 w-4 text-foreground" />
                 </button>
               </div>
             )}
 
-            <div className={`${hasImages ? '' : 'sticky top-0'} bg-white border-b border-slate-200 p-6 flex items-start justify-between`}>
+            <div className={`${hasImages ? '' : 'sticky top-0'} flex items-start justify-between border-b border-border bg-card p-6`}>
               <div className="flex-1">
-                <div className="flex items-center gap-2 mb-2">
-                  <h1 className="text-3xl font-bold text-slate-900">{business.name}</h1>
+                <div className="mb-2 flex items-center gap-2">
+                  <h1 className="text-3xl font-bold text-foreground">{business.name}</h1>
                   <Sparkles className="h-5 w-5 text-[#b91c1c]" />
                 </div>
-                <div className="flex items-center gap-4 text-sm text-slate-600">
-                  <span className="px-2 py-1 bg-slate-100 rounded">{business.category}</span>
+                <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                  <span className="rounded border border-border bg-secondary px-2 py-1 text-xs font-medium text-muted-foreground">
+                    {business.category}
+                  </span>
                   <div className="flex items-center gap-1">
                     {[...Array(5)].map((_, i) => (
                       <Star
@@ -256,21 +258,21 @@ export function BusinessSpotlightModal({
                         className={`h-4 w-4 ${
                           i < Math.floor(business.rating || 0)
                             ? 'fill-yellow-400 text-yellow-400'
-                            : 'text-slate-300'
+                            : 'text-[#3a3a3a]'
                         }`}
                       />
                     ))}
-                    <span className="font-semibold text-slate-900 ml-1">
+                    <span className="ml-1 font-semibold text-foreground">
                       {(business.rating || 0).toFixed(1)}
                     </span>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 mt-3 text-sm text-slate-600">
+                <div className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
                   <MapPin className="h-4 w-4" />
                   <span>{business.address}</span>
                   {business.website && (
                     <>
-                      <span className="mx-2 text-slate-300">|</span>
+                      <span className="mx-2 text-[#2a2a2a]">|</span>
                       {business.website.startsWith('http') ? (
                         <a
                           href={business.website}
@@ -297,7 +299,7 @@ export function BusinessSpotlightModal({
               {!hasImages && (
                 <button
                   onClick={onClose}
-                  className="text-slate-400 hover:text-slate-600 transition-colors"
+                  className="text-[#555555] transition-colors hover:text-foreground"
                   aria-label="Close modal"
                 >
                   <X className="h-6 w-6" />
@@ -305,18 +307,18 @@ export function BusinessSpotlightModal({
               )}
             </div>
 
-            <div className="px-6 py-4 border-b border-slate-200">
-              <p className="text-slate-700 leading-relaxed">{business.description}</p>
+            <div className="border-b border-border px-6 py-4">
+              <p className="leading-relaxed text-muted-foreground">{business.description}</p>
             </div>
 
-            <div className="border-b border-slate-200">
+            <div className="border-b border-border">
               <div className="flex">
                 <button
                   onClick={() => setActiveTab('products')}
                   className={`flex-1 px-6 py-3 font-medium border-b-2 transition-colors ${
                     activeTab === 'products'
                       ? 'text-[#b91c1c] border-[#b91c1c]'
-                      : 'text-slate-600 border-transparent hover:text-slate-900'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Products & Services
@@ -326,7 +328,7 @@ export function BusinessSpotlightModal({
                   className={`flex-1 px-6 py-3 font-medium border-b-2 transition-colors ${
                     activeTab === 'reviews'
                       ? 'text-[#b91c1c] border-[#b91c1c]'
-                      : 'text-slate-600 border-transparent hover:text-slate-900'
+                      : 'border-transparent text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   Reviews ({business.reviews.length})
@@ -347,24 +349,24 @@ export function BusinessSpotlightModal({
                   >
                     {business.products && business.products.length > 0 && (
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900 mb-4">Products</h3>
+                        <h3 className="mb-4 text-lg font-bold text-foreground">Products</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {business.products.map((product, idx) => (
                             <div
                               key={idx}
-                              className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-[#b91c1c] hover:shadow-md transition-all"
+                              className="overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-[#b91c1c] hover:bg-[#161616] hover:shadow-md"
                             >
                               <ItemImageCarousel item={product} />
                               <div className="p-3">
                                 <div className="flex items-start justify-between gap-2 mb-2">
-                                  <span className="text-slate-900 font-semibold text-sm leading-tight">{product.name}</span>
+                                  <span className="text-sm font-semibold leading-tight text-foreground">{product.name}</span>
                                   {product.discount && <DiscountBadge discount={product.discount} />}
                                 </div>
                                 {(product.price || product.originalPrice) && (
                                   <div className="flex items-center gap-2">
                                     {product.price && <span className="text-[#b91c1c] font-bold">{product.price}</span>}
                                     {product.originalPrice && (
-                                      <span className="text-slate-400 text-sm line-through">{product.originalPrice}</span>
+                                      <span className="text-sm text-muted-foreground line-through">{product.originalPrice}</span>
                                     )}
                                   </div>
                                 )}
@@ -376,17 +378,17 @@ export function BusinessSpotlightModal({
                     )}
                     {business.services && business.services.length > 0 && (
                       <div>
-                        <h3 className="text-lg font-bold text-slate-900 mb-4">Services</h3>
+                        <h3 className="mb-4 text-lg font-bold text-foreground">Services</h3>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           {business.services.map((service, idx) => (
                             <div
                               key={idx}
-                              className="bg-white rounded-xl border border-slate-200 overflow-hidden hover:border-[#b91c1c] hover:shadow-md transition-all"
+                              className="overflow-hidden rounded-xl border border-border bg-card transition-all hover:border-[#b91c1c] hover:bg-[#161616] hover:shadow-md"
                             >
                               <ItemImageCarousel item={service} />
                               <div className="p-3">
                                 <div className="flex items-start justify-between gap-2">
-                                  <span className="text-slate-900 font-semibold text-sm leading-tight">{service.name}</span>
+                                  <span className="text-sm font-semibold leading-tight text-foreground">{service.name}</span>
                                   {service.discount && <DiscountBadge discount={service.discount} />}
                                 </div>
                               </div>
@@ -407,20 +409,20 @@ export function BusinessSpotlightModal({
                   >
                     {business.reviews && business.reviews.length > 0 ? (
                       business.reviews.map((review, idx) => (
-                        <div key={idx} className="p-4 bg-slate-50 rounded-lg border border-slate-200">
-                          <div className="flex items-center justify-between mb-2">
-                            <span className="font-bold text-slate-900">{review.user}</span>
+                        <div key={idx} className="rounded-lg border border-border bg-secondary p-4">
+                          <div className="mb-2 flex items-center justify-between">
+                            <span className="font-bold text-foreground">{review.user}</span>
                             <div className="flex gap-0.5">
                               {[...Array(review.stars || 0)].map((_, i) => (
                                 <Star key={i} className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
                               ))}
                             </div>
                           </div>
-                          <p className="text-slate-700 text-sm leading-relaxed">{review.comment}</p>
+                          <p className="text-sm leading-relaxed text-muted-foreground">{review.comment}</p>
                         </div>
                       ))
                     ) : (
-                      <p className="text-slate-500 text-center py-8">No reviews yet. Be the first!</p>
+                      <p className="py-8 text-center text-muted-foreground">No reviews yet. Be the first!</p>
                     )}
                     <button
                       onClick={() => onReviewClick(business.id)}

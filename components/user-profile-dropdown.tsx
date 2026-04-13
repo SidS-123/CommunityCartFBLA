@@ -26,25 +26,25 @@ export function UserProfileDropdown() {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-slate-100 transition-colors text-sm"
+        className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-[#222222]"
       >
-        <User className="h-4 w-4 text-slate-600" />
-        <span className="text-slate-700 font-medium truncate max-w-[150px]">{user.email}</span>
-        <ChevronDown className="h-4 w-4 text-slate-500" />
+        <User className="h-4 w-4 text-muted-foreground" />
+        <span className="max-w-[150px] truncate font-medium text-foreground">{user.email}</span>
+        <ChevronDown className="h-4 w-4 text-muted-foreground" />
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-lg border border-slate-200 overflow-hidden">
-          <div className="px-4 py-3 border-b border-slate-100">
-            <p className="text-xs text-slate-500">Logged in as</p>
-            <p className="text-sm font-semibold text-slate-900 truncate">{user.email}</p>
+        <div className="absolute right-0 mt-1 w-48 overflow-hidden rounded-lg border border-border bg-popover text-popover-foreground shadow-lg">
+          <div className="border-b border-border px-4 py-3">
+            <p className="text-xs text-muted-foreground">Logged in as</p>
+            <p className="truncate text-sm font-semibold text-foreground">{user.email}</p>
           </div>
           <button
             onClick={() => {
               logout()
               setIsOpen(false)
             }}
-            className="w-full flex items-center gap-2 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
+            className="flex w-full items-center gap-2 px-4 py-2 text-sm text-[#b91c1c] transition-colors hover:bg-[#1a1a1a]"
           >
             <LogOut className="h-4 w-4" />
             Sign Out

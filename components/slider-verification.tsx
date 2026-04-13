@@ -135,12 +135,12 @@ export function SliderVerification({ onVerified, onReset }: SliderVerificationPr
         <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg, #b91c1c, #64748b)" }} />
         <div className="px-5 py-4 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-slate-500 animate-pulse" />
-            <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">
+            <div className="h-2 w-2 rounded-full bg-muted-foreground animate-pulse" />
+            <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Initializing Security...
             </span>
           </div>
-          <div className="h-8 bg-slate-700/50 rounded animate-pulse" />
+          <div className="h-8 bg-secondary rounded animate-pulse" />
         </div>
       </div>
     )
@@ -187,7 +187,7 @@ export function SliderVerification({ onVerified, onReset }: SliderVerificationPr
                     : "none",
               }}
             />
-            <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">
+            <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Human Verification
             </span>
           </div>
@@ -195,7 +195,7 @@ export function SliderVerification({ onVerified, onReset }: SliderVerificationPr
             <button
               type="button"
               onClick={refresh}
-              className="p-1 text-slate-400 hover:text-slate-200 transition-colors rounded focus:outline-none focus:ring-1 focus:ring-slate-500"
+              className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded focus:outline-none focus:ring-1 focus:ring-border"
               aria-label="Refresh challenge"
             >
               <RefreshCw className="h-4 w-4" />
@@ -209,19 +209,19 @@ export function SliderVerification({ onVerified, onReset }: SliderVerificationPr
             <CheckCircle className="h-6 w-6 text-green-400 flex-shrink-0" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold text-green-400">Verified</p>
-              <p className="text-xs text-slate-400">You may proceed</p>
+              <p className="text-xs text-muted-foreground">You may proceed</p>
             </div>
           </div>
         ) : (
           // Slider state
           <div className="space-y-3">
-            <label className="block text-sm font-medium text-slate-200">
+            <label className="block text-sm font-medium text-foreground">
               {status === "error" ? "Try again — drag to the end →" : "Drag to verify →"}
             </label>
 
             <div
               ref={trackRef}
-              className={`relative h-10 bg-slate-700/40 rounded-lg border transition-all cursor-grab active:cursor-grabbing ${
+              className={`relative h-10 bg-secondary rounded-lg border transition-all cursor-grab active:cursor-grabbing ${
                 shake ? "animate-pulse" : ""
               }`}
               style={{
@@ -230,7 +230,7 @@ export function SliderVerification({ onVerified, onReset }: SliderVerificationPr
                     ? "1.5px solid #b91c1c"
                     : status === "success"
                     ? "1.5px solid #16a34a"
-                    : "1.5px solid rgba(255,255,255,0.12)",
+                    : "1.5px solid #2a2a2a",
               }}
             >
               {/* Progress fill */}

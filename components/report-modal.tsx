@@ -1,6 +1,6 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, type CSSProperties } from "react"
 import { X, FileText, Star, MapPin, Bookmark, MessageSquare, User, Mail, Calendar, Globe, BarChart3, PieChartIcon } from "lucide-react"
 import { PieChart, Pie, Cell, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from "recharts"
 import type { Business } from "@/lib/data"
@@ -16,16 +16,24 @@ interface ReportModalProps {
 }
 
 const CATEGORY_COLORS: Record<string, string> = {
-  Food: "bg-orange-100 text-orange-800",
-  Retail: "bg-blue-100 text-blue-800",
-  Services: "bg-purple-100 text-purple-800",
-  Entertainment: "bg-pink-100 text-pink-800",
-  "Home Services": "bg-green-100 text-green-800",
-  "Apparel and Care": "bg-rose-100 text-rose-800",
-  "Professional Services": "bg-indigo-100 text-indigo-800",
-  Healthcare: "bg-teal-100 text-teal-800",
-  "Travel and Hospitality": "bg-sky-100 text-sky-800",
-  "Specialty Services": "bg-amber-100 text-amber-800",
+  Food: "bg-orange-950/50 text-orange-200 border border-orange-900/40",
+  Retail: "bg-blue-950/50 text-blue-200 border border-blue-900/40",
+  Services: "bg-purple-950/50 text-purple-200 border border-purple-900/40",
+  Entertainment: "bg-pink-950/50 text-pink-200 border border-pink-900/40",
+  "Home Services": "bg-green-950/50 text-green-200 border border-green-900/40",
+  "Apparel and Care": "bg-rose-950/50 text-rose-200 border border-rose-900/40",
+  "Professional Services": "bg-indigo-950/50 text-indigo-200 border border-indigo-900/40",
+  Healthcare: "bg-teal-950/50 text-teal-200 border border-teal-900/40",
+  "Travel and Hospitality": "bg-sky-950/50 text-sky-200 border border-sky-900/40",
+  "Specialty Services": "bg-amber-950/50 text-amber-200 border border-amber-900/40",
+}
+
+const CHART_TOOLTIP_STYLE: CSSProperties = {
+  backgroundColor: "#111111",
+  border: "1px solid #2a2a2a",
+  borderRadius: "8px",
+  fontSize: "12px",
+  color: "#f0f0f0",
 }
 
 const CHART_COLORS: Record<string, string> = {
@@ -116,31 +124,34 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
   return (
     <div
       className="fixed inset-0 z-[100] flex items-center justify-center p-4"
-      style={{ background: "rgba(0,0,0,0.55)" }}
+      style={{ background: "rgba(0,0,0,0.85)" }}
       role="dialog"
       aria-modal="true"
       aria-label="Activity Report"
     >
-      <div className="bg-white rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+      <div
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col rounded-2xl border border-border bg-card shadow-2xl"
+        data-animate="fade-scale"
+      >
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 flex-shrink-0">
+        <div className="flex flex-shrink-0 items-center justify-between border-b border-border px-6 py-4">
           <div className="flex items-center gap-2">
             <FileText className="h-5 w-5 text-[#b91c1c]" />
-            <h2 className="text-lg font-bold text-slate-900">Activity Report</h2>
+            <h2 className="text-lg font-bold text-foreground">Activity Report</h2>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={handlePrint}
-              className="px-3 py-1.5 text-sm font-medium text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
+              className="rounded-lg border border-border px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-muted"
             >
               Print
             </button>
             <button
               onClick={onClose}
-              className="p-1.5 hover:bg-slate-100 rounded-lg transition-colors"
+              className="rounded-lg p-1.5 transition-colors hover:bg-[#222222]"
               aria-label="Close report"
             >
-              <X className="h-5 w-5 text-slate-500" />
+              <X className="h-5 w-5 text-[#555555] transition-colors hover:text-foreground" />
             </button>
           </div>
         </div>
@@ -156,11 +167,11 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
 
           {/* Profile Section */}
           <section>
-            <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <h2 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
               <User className="h-4 w-4 text-[#b91c1c]" />
               Profile
             </h2>
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-3">
+            <div className="bg-secondary rounded-xl p-4 border border-border space-y-3">
               {user ? (
                 <>
                   <div className="flex items-center gap-3">
@@ -170,28 +181,28 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                       </span>
                     </div>
                     <div>
-                      <p className="font-bold text-slate-900 text-base">{user.email.split("@")[0]}</p>
-                      <p className="text-xs text-slate-500 flex items-center gap-1">
+                      <p className="font-bold text-foreground text-base">{user.email.split("@")[0]}</p>
+                      <p className="text-xs text-muted-foreground flex items-center gap-1">
                         <Mail className="h-3 w-3" />
                         {user.email}
                       </p>
                     </div>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
-                    <div className="bg-white rounded-lg p-3 border border-slate-200 text-center">
+                    <div className="bg-card rounded-lg p-3 border border-border text-center">
                       <p className="text-2xl font-bold text-[#b91c1c]">{bookmarks.size}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">Bookmarks</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Bookmarks</p>
                     </div>
-                    <div className="bg-white rounded-lg p-3 border border-slate-200 text-center">
+                    <div className="bg-card rounded-lg p-3 border border-border text-center">
                       <p className="text-2xl font-bold text-[#b91c1c]">{userReviews.length}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">Reviews Left</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Reviews Left</p>
                     </div>
-                    <div className="bg-white rounded-lg p-3 border border-slate-200 text-center">
+                    <div className="bg-card rounded-lg p-3 border border-border text-center">
                       <p className="text-2xl font-bold text-[#b91c1c]">{avgStars}</p>
-                      <p className="text-xs text-slate-500 mt-0.5">Avg. Stars Given</p>
+                      <p className="text-xs text-muted-foreground mt-0.5">Avg. Stars Given</p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground pt-1">
                     <Calendar className="h-3.5 w-3.5" />
                     <span>
                       Member since{" "}
@@ -203,7 +214,9 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                     </span>
                     <span
                       className={`ml-auto px-2 py-0.5 rounded-full text-xs font-semibold ${
-                        user.isVerified ? "bg-green-100 text-green-700" : "bg-yellow-100 text-yellow-700"
+                        user.isVerified
+                          ? "border border-emerald-800 bg-emerald-950/50 text-emerald-300"
+                          : "border border-amber-800 bg-amber-950/40 text-amber-200"
                       }`}
                     >
                       {user.isVerified ? "Verified" : "Unverified"}
@@ -211,7 +224,7 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                   </div>
                 </>
               ) : (
-                <p className="text-slate-500 text-sm">Not signed in.</p>
+                <p className="text-muted-foreground text-sm">Not signed in.</p>
               )}
             </div>
           </section>
@@ -219,17 +232,17 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
           {/* Analytics Section */}
           {(bookmarkedBusinesses.length > 0 || userReviews.length > 0) && (
             <section>
-              <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+              <h2 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
                 <BarChart3 className="h-4 w-4 text-[#b91c1c]" />
                 Analytics Overview
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Bookmarks by Category - Pie Chart */}
                 {bookmarksByCategoryData.length > 0 && (
-                  <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                  <div className="bg-secondary rounded-xl p-4 border border-border">
                     <div className="flex items-center gap-2 mb-3">
-                      <PieChartIcon className="h-4 w-4 text-slate-500" />
-                      <h3 className="text-sm font-semibold text-slate-700">Bookmarks by Category</h3>
+                      <PieChartIcon className="h-4 w-4 text-muted-foreground" />
+                      <h3 className="text-sm font-semibold text-foreground">Bookmarks by Category</h3>
                     </div>
                     <div className="h-36">
                       <ResponsiveContainer width="100%" height="100%">
@@ -248,15 +261,7 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                               <Cell key={`cell-${index}`} fill={entry.color} />
                             ))}
                           </Pie>
-                          <Tooltip
-                            contentStyle={{
-                              backgroundColor: "white",
-                              border: "1px solid #e2e8f0",
-                              borderRadius: "8px",
-                              fontSize: "12px",
-                            }}
-                            formatter={(value: number, name: string) => [`${value} bookmark${value !== 1 ? "s" : ""}`, name]}
-                          />
+                          <Tooltip contentStyle={CHART_TOOLTIP_STYLE} formatter={(value: number, name: string) => [`${value} bookmark${value !== 1 ? "s" : ""}`, name]} />
                         </PieChart>
                       </ResponsiveContainer>
                     </div>
@@ -265,8 +270,8 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                       {bookmarksByCategoryData.map((entry) => (
                         <div key={entry.name} className="flex items-center gap-1.5">
                           <span className="inline-block h-2.5 w-2.5 rounded-full flex-shrink-0" style={{ backgroundColor: entry.color }} />
-                          <span className="text-xs text-slate-600 font-medium">{entry.name}</span>
-                          <span className="text-xs text-slate-400">({entry.value})</span>
+                          <span className="text-xs text-muted-foreground font-medium">{entry.name}</span>
+                          <span className="text-xs text-muted-foreground/80">({entry.value})</span>
                         </div>
                       ))}
                     </div>
@@ -275,31 +280,23 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
 
                 {/* Rating Distribution - Bar Chart */}
                 {userReviews.length > 0 && (
-                  <div className="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                  <div className="bg-secondary rounded-xl p-4 border border-border">
                     <div className="flex items-center gap-2 mb-3">
-                      <Star className="h-4 w-4 text-slate-500" />
-                      <h3 className="text-sm font-semibold text-slate-700">Your Rating Distribution</h3>
+                      <Star className="h-4 w-4 text-muted-foreground" />
+                      <h3 className="text-sm font-semibold text-foreground">Your Rating Distribution</h3>
                     </div>
                     <div className="h-48">
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={ratingDistribution} layout="vertical">
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-                          <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" horizontal={false} />
+                          <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#a0a0a0" }} />
                           <YAxis
                             dataKey="rating"
                             type="category"
-                            tick={{ fontSize: 11, fill: "#64748b" }}
+                            tick={{ fontSize: 11, fill: "#a0a0a0" }}
                             width={55}
                           />
-                          <Tooltip
-                            contentStyle={{
-                              backgroundColor: "white",
-                              border: "1px solid #e2e8f0",
-                              borderRadius: "8px",
-                              fontSize: "12px",
-                            }}
-                            formatter={(value: number) => [`${value} review${value !== 1 ? "s" : ""}`, "Count"]}
-                          />
+                          <Tooltip contentStyle={CHART_TOOLTIP_STYLE} formatter={(value: number) => [`${value} review${value !== 1 ? "s" : ""}`, "Count"]} />
                           <Bar dataKey="count" radius={[0, 4, 4, 0]}>
                             {ratingDistribution.map((entry, index) => (
                               <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -313,31 +310,23 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
 
                 {/* Reviews by Category - Horizontal Bar Chart */}
                 {reviewsByCategoryData.length > 0 && (
-                  <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 md:col-span-2">
+                  <div className="bg-secondary rounded-xl p-4 border border-border md:col-span-2">
                     <div className="flex items-center gap-2 mb-3">
-                      <MessageSquare className="h-4 w-4 text-slate-500" />
-                      <h3 className="text-sm font-semibold text-slate-700">Reviews by Category</h3>
+                      <MessageSquare className="h-4 w-4 text-muted-foreground" />
+                      <h3 className="text-sm font-semibold text-foreground">Reviews by Category</h3>
                     </div>
                     <div style={{ height: `${Math.max(160, reviewsByCategoryData.length * 40)}px` }}>
                       <ResponsiveContainer width="100%" height="100%">
                         <BarChart data={reviewsByCategoryData} layout="vertical">
-                          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" horizontal={false} />
-                          <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#64748b" }} />
+                          <CartesianGrid strokeDasharray="3 3" stroke="#1f1f1f" horizontal={false} />
+                          <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11, fill: "#a0a0a0" }} />
                           <YAxis
                             dataKey="name"
                             type="category"
-                            tick={{ fontSize: 11, fill: "#64748b" }}
+                            tick={{ fontSize: 11, fill: "#a0a0a0" }}
                             width={140}
                           />
-                          <Tooltip
-                            contentStyle={{
-                              backgroundColor: "white",
-                              border: "1px solid #e2e8f0",
-                              borderRadius: "8px",
-                              fontSize: "12px",
-                            }}
-                            formatter={(value: number) => [`${value} review${value !== 1 ? "s" : ""}`, "Count"]}
-                          />
+                          <Tooltip contentStyle={CHART_TOOLTIP_STYLE} formatter={(value: number) => [`${value} review${value !== 1 ? "s" : ""}`, "Count"]} />
                           <Bar dataKey="count" radius={[0, 4, 4, 0]}>
                             {reviewsByCategoryData.map((entry, index) => (
                               <Cell key={`cell-${index}`} fill={entry.fill} />
@@ -354,31 +343,31 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
 
           {/* Bookmarked Businesses */}
           <section>
-            <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <h2 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
               <Bookmark className="h-4 w-4 text-[#b91c1c]" />
               Bookmarked Businesses
-              <span className="ml-auto text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+              <span className="ml-auto text-xs font-medium text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
                 {bookmarkedBusinesses.length} saved
               </span>
             </h2>
             {bookmarkedBusinesses.length === 0 ? (
-              <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-center">
-                <p className="text-slate-500 text-sm">No businesses bookmarked yet.</p>
+              <div className="bg-secondary rounded-xl p-6 border border-border text-center">
+                <p className="text-muted-foreground text-sm">No businesses bookmarked yet.</p>
               </div>
             ) : (
               <div className="space-y-3">
                 {bookmarkedBusinesses.map((business) => (
                   <div
                     key={business.id}
-                    className="bg-slate-50 rounded-xl p-4 border border-slate-200"
+                    className="bg-secondary rounded-xl p-4 border border-border"
                   >
                     <div className="flex items-start justify-between gap-3 mb-2">
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
-                          <h3 className="font-bold text-slate-900">{business.name}</h3>
+                          <h3 className="font-bold text-foreground">{business.name}</h3>
                           <span
                             className={`px-2 py-0.5 text-xs font-semibold rounded ${
-                              CATEGORY_COLORS[business.category] || "bg-slate-100 text-slate-700"
+                              CATEGORY_COLORS[business.category] || "border border-border bg-secondary text-muted-foreground"
                             }`}
                           >
                             {business.category}
@@ -391,21 +380,21 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                               className={`h-3.5 w-3.5 ${
                                 i < Math.floor(business.rating || 0)
                                   ? "fill-yellow-400 text-yellow-400"
-                                  : "text-slate-300"
+                                  : "text-[#3a3a3a]"
                               }`}
                             />
                           ))}
-                          <span className="text-xs font-semibold text-slate-700 ml-0.5">
+                          <span className="text-xs font-semibold text-foreground ml-0.5">
                             {(business.rating || 0).toFixed(1)}
                           </span>
-                          <span className="text-xs text-slate-400 ml-1">
+                          <span className="text-xs text-muted-foreground/80 ml-1">
                             ({business.reviews.length} review{business.reviews.length !== 1 ? "s" : ""})
                           </span>
                         </div>
                       </div>
                     </div>
-                    <p className="text-sm text-slate-600 mb-2 line-clamp-2">{business.description}</p>
-                    <div className="flex flex-wrap gap-3 text-xs text-slate-500">
+                    <p className="text-sm text-muted-foreground mb-2 line-clamp-2">{business.description}</p>
+                    <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
                       <span className="flex items-center gap-1">
                         <MapPin className="h-3 w-3 flex-shrink-0" />
                         {business.address}
@@ -425,19 +414,19 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                     </div>
                     {/* User's reviews for this business */}
                     {reviewsByBusiness[business.id] && reviewsByBusiness[business.id].length > 0 && (
-                      <div className="mt-3 border-t border-slate-200 pt-3 space-y-2">
-                        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">Your Reviews</p>
+                      <div className="mt-3 border-t border-border pt-3 space-y-2">
+                        <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">Your Reviews</p>
                         {reviewsByBusiness[business.id].map((review, idx) => (
-                          <div key={idx} className="bg-white rounded-lg p-3 border border-slate-200">
+                          <div key={idx} className="bg-card rounded-lg p-3 border border-border">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-xs font-medium text-slate-700">{review.user}</span>
+                              <span className="text-xs font-medium text-foreground">{review.user}</span>
                               <div className="flex items-center gap-0.5">
                                 {[...Array(review.stars)].map((_, i) => (
                                   <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                                 ))}
                               </div>
                             </div>
-                            <p className="text-xs text-slate-600">{review.comment}</p>
+                            <p className="text-xs text-muted-foreground">{review.comment}</p>
                           </div>
                         ))}
                       </div>
@@ -450,16 +439,16 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
 
           {/* Reviews Left */}
           <section>
-            <h2 className="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <h2 className="text-base font-bold text-foreground mb-3 flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-[#b91c1c]" />
               All Reviews Left
-              <span className="ml-auto text-xs font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+              <span className="ml-auto text-xs font-medium text-muted-foreground bg-secondary px-2 py-0.5 rounded-full">
                 {userReviews.length} review{userReviews.length !== 1 ? "s" : ""}
               </span>
             </h2>
             {userReviews.length === 0 ? (
-              <div className="bg-slate-50 rounded-xl p-6 border border-slate-200 text-center">
-                <p className="text-slate-500 text-sm">No reviews submitted yet.</p>
+              <div className="bg-secondary rounded-xl p-6 border border-border text-center">
+                <p className="text-muted-foreground text-sm">No reviews submitted yet.</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -467,12 +456,12 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                   const reviews = reviewsByBusiness[business.id] || []
                   if (reviews.length === 0) return null
                   return (
-                    <div key={business.id} className="bg-slate-50 rounded-xl p-4 border border-slate-200">
+                    <div key={business.id} className="bg-secondary rounded-xl p-4 border border-border">
                       <div className="flex items-center gap-2 mb-3">
-                        <h3 className="font-bold text-slate-900 text-sm">{business.name}</h3>
+                        <h3 className="font-bold text-foreground text-sm">{business.name}</h3>
                         <span
                           className={`px-2 py-0.5 text-xs font-semibold rounded ${
-                            CATEGORY_COLORS[business.category] || "bg-slate-100 text-slate-700"
+                            CATEGORY_COLORS[business.category] || "border border-border bg-secondary text-muted-foreground"
                           }`}
                         >
                           {business.category}
@@ -480,18 +469,18 @@ export function ReportModal({ isOpen, onClose, bookmarks, businesses, user, user
                       </div>
                       <div className="space-y-2">
                         {reviews.map((review, idx) => (
-                          <div key={idx} className="bg-white rounded-lg p-3 border border-slate-200">
+                          <div key={idx} className="bg-card rounded-lg p-3 border border-border">
                             <div className="flex items-center justify-between mb-1">
-                              <span className="text-xs font-medium text-slate-700">{review.user}</span>
+                              <span className="text-xs font-medium text-foreground">{review.user}</span>
                               <div className="flex items-center gap-0.5">
                                 {[...Array(review.stars)].map((_, i) => (
                                   <Star key={i} className="h-3 w-3 fill-yellow-400 text-yellow-400" />
                                 ))}
-                                <span className="text-xs text-slate-500 ml-1">{review.stars}/5</span>
+                                <span className="text-xs text-muted-foreground ml-1">{review.stars}/5</span>
                               </div>
                             </div>
-                            <p className="text-xs text-slate-600">{review.comment}</p>
-                            <p className="text-xs text-slate-400 mt-1">
+                            <p className="text-xs text-muted-foreground">{review.comment}</p>
+                            <p className="text-xs text-muted-foreground/80 mt-1">
                               {new Date(review.timestamp).toLocaleDateString("en-US", {
                                 year: "numeric",
                                 month: "short",

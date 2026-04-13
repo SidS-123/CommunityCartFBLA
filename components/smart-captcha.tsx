@@ -88,12 +88,12 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
         <div className="h-0.5 w-full" style={{ background: "linear-gradient(90deg, #b91c1c, #64748b)" }} />
         <div className="px-5 py-4 space-y-3">
           <div className="flex items-center gap-2">
-            <div className="h-2 w-2 rounded-full bg-slate-500 animate-pulse" />
-            <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">
+            <div className="h-2 w-2 rounded-full bg-muted-foreground animate-pulse" />
+            <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Initializing Security...
             </span>
           </div>
-          <div className="h-8 bg-slate-700/50 rounded animate-pulse" />
+          <div className="h-8 bg-secondary rounded animate-pulse" />
         </div>
       </div>
     )
@@ -142,7 +142,7 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
                     : "none",
               }}
             />
-            <span className="text-xs font-semibold tracking-widest text-slate-400 uppercase">
+            <span className="text-xs font-semibold tracking-widest text-muted-foreground uppercase">
               Security Check
             </span>
           </div>
@@ -150,7 +150,7 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
             <button
               type="button"
               onClick={refresh}
-              className="text-xs text-slate-500 hover:text-slate-300 transition-colors underline underline-offset-2 focus:outline-none focus:ring-1 focus:ring-slate-400 rounded"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors underline underline-offset-2 focus:outline-none focus:ring-1 focus:ring-border rounded"
               aria-label="Refresh challenge"
             >
               New challenge
@@ -164,7 +164,7 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
             <CheckCircle className="h-6 w-6 text-green-400 flex-shrink-0" aria-hidden="true" />
             <div>
               <p className="text-sm font-semibold text-green-400">Verification Successful</p>
-              <p className="text-xs text-slate-400">You may proceed</p>
+              <p className="text-xs text-muted-foreground">You may proceed</p>
             </div>
           </div>
         ) : (
@@ -172,7 +172,7 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
           <div className="space-y-3">
             <label
               htmlFor="captcha-input"
-              className="block text-sm font-medium text-slate-200"
+              className="block text-sm font-medium text-foreground"
             >
               {challenge.label}
             </label>
@@ -191,15 +191,14 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
                 placeholder="Answer"
                 maxLength={4}
                 disabled={status === "success"}
-                className="w-24 px-3 py-2 rounded-lg text-sm font-mono text-white placeholder-slate-500 focus:outline-none focus:ring-2 transition-all"
+                className="w-24 rounded-lg border border-border bg-secondary px-3 py-2 font-mono text-sm text-foreground placeholder:text-[#555555] transition-all focus:outline-none focus:ring-2 focus:ring-[#b91c1c]"
                 style={{
-                  background: "rgba(255,255,255,0.07)",
                   border:
                     status === "error"
                       ? "1.5px solid #b91c1c"
                       : status === "success"
                       ? "1.5px solid #16a34a"
-                      : "1.5px solid rgba(255,255,255,0.12)",
+                      : undefined,
                 }}
                 aria-invalid={status === "error"}
                 aria-describedby={status === "error" ? "captcha-error" : undefined}
@@ -218,7 +217,7 @@ export function SmartCaptcha({ onVerified, onReset }: SmartCaptchaProps) {
             </div>
 
             {attempts > 0 && status !== "error" && (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-muted-foreground">
                 {attempts} failed attempt{attempts > 1 ? "s" : ""} — challenge refreshed automatically
               </p>
             )}

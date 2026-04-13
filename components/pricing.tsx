@@ -52,7 +52,7 @@ function BorderBeam() {
   return (
     <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none">
       <div
-        className="absolute w-24 h-24 bg-white/20 blur-xl border-beam"
+        className="border-beam absolute h-24 w-24 blur-xl bg-[#b91c1c]/25"
         style={{
           offsetPath: "rect(0 100% 100% 0 round 16px)",
         }}
@@ -76,27 +76,27 @@ export function Pricing() {
           className="text-center mb-12"
         >
           <h2
-            className="text-3xl sm:text-4xl font-bold text-white mb-4"
+            className="mb-4 text-3xl font-bold text-foreground sm:text-4xl"
             style={{ fontFamily: "var(--font-instrument-sans)" }}
           >
             Simple, transparent pricing
           </h2>
-          <p className="text-zinc-400 max-w-2xl mx-auto mb-8">
+          <p className="mx-auto mb-8 max-w-2xl text-muted-foreground">
             Start free, scale as you grow. No hidden fees, no surprises.
           </p>
 
           {/* Billing Toggle */}
-          <div className="inline-flex items-center p-1 rounded-full bg-zinc-900 border border-zinc-800">
+          <div className="inline-flex items-center rounded-full border border-border bg-secondary p-1">
             <button
               onClick={() => setBillingCycle("monthly")}
-              className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${
-                billingCycle === "monthly" ? "text-white" : "text-zinc-400"
+              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                billingCycle === "monthly" ? "text-foreground" : "text-muted-foreground"
               }`}
             >
               {billingCycle === "monthly" && (
                 <motion.div
                   layoutId="billing-toggle"
-                  className="absolute inset-0 bg-zinc-800 rounded-full"
+                  className="absolute inset-0 rounded-full bg-muted"
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 />
               )}
@@ -104,14 +104,14 @@ export function Pricing() {
             </button>
             <button
               onClick={() => setBillingCycle("yearly")}
-              className={`relative px-4 py-2 text-sm font-medium rounded-full transition-colors ${
-                billingCycle === "yearly" ? "text-white" : "text-zinc-400"
+              className={`relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${
+                billingCycle === "yearly" ? "text-foreground" : "text-muted-foreground"
               }`}
             >
               {billingCycle === "yearly" && (
                 <motion.div
                   layoutId="billing-toggle"
-                  className="absolute inset-0 bg-zinc-800 rounded-full"
+                  className="absolute inset-0 rounded-full bg-muted"
                   transition={{ type: "spring", stiffness: 500, damping: 30 }}
                 />
               )}
@@ -136,38 +136,38 @@ export function Pricing() {
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.3 + index * 0.1 }}
-              className={`relative p-6 rounded-2xl border transition-all duration-300 hover:scale-[1.02] ${
+              className={`relative rounded-2xl border p-6 transition-all duration-300 hover:scale-[1.02] ${
                 plan.highlighted
-                  ? "bg-zinc-900 border-zinc-700"
-                  : "bg-zinc-900/50 border-zinc-800 hover:border-zinc-600"
+                  ? "border-[#3a3a3a] bg-card"
+                  : "border-border bg-card/80 hover:border-[#3a3a3a]"
               }`}
             >
               {plan.highlighted && <BorderBeam />}
 
               {plan.highlighted && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-white text-zinc-950 text-xs font-medium rounded-full">
+                <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#b91c1c] px-3 py-1 text-xs font-medium text-white">
                   Most Popular
                 </div>
               )}
 
               <div className="mb-6">
-                <h3 className="text-xl font-semibold text-white mb-2">{plan.name}</h3>
-                <p className="text-zinc-400 text-sm">{plan.description}</p>
+                <h3 className="mb-2 text-xl font-semibold text-foreground">{plan.name}</h3>
+                <p className="text-sm text-muted-foreground">{plan.description}</p>
               </div>
 
               <div className="mb-6">
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold text-white">${plan.price[billingCycle]}</span>
-                  {plan.price.monthly > 0 && <span className="text-zinc-400 text-sm">/month</span>}
+                  <span className="text-4xl font-bold text-foreground">${plan.price[billingCycle]}</span>
+                  {plan.price.monthly > 0 && <span className="text-sm text-muted-foreground">/month</span>}
                 </div>
                 {billingCycle === "yearly" && plan.price.yearly > 0 && (
-                  <p className="text-xs text-zinc-500 mt-1">Billed annually (${plan.price.yearly * 12}/year)</p>
+                  <p className="mt-1 text-xs text-muted-foreground">Billed annually (${plan.price.yearly * 12}/year)</p>
                 )}
               </div>
 
               <ul className="space-y-3 mb-8">
                 {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3 text-sm text-zinc-300">
+                  <li key={feature} className="flex items-center gap-3 text-sm text-muted-foreground">
                     <Check className="w-4 h-4 text-emerald-500 shrink-0" strokeWidth={1.5} />
                     {feature}
                   </li>
@@ -177,8 +177,8 @@ export function Pricing() {
               <Button
                 className={`w-full rounded-full ${
                   plan.highlighted
-                    ? "shimmer-btn bg-white text-zinc-950 hover:bg-zinc-200"
-                    : "bg-zinc-800 text-white hover:bg-zinc-700 border border-zinc-700"
+                    ? "bg-[#b91c1c] text-white hover:bg-[#a01818]"
+                    : "border border-border bg-secondary text-foreground hover:bg-[#222222]"
                 }`}
               >
                 {plan.cta}

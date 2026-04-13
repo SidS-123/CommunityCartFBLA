@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap");
 @import "tailwindcss";
 @import "tw-animate-css";
 
@@ -22,49 +23,64 @@
 }
 
 :root {
-  /* Deep Crimson Red theme for CommunityCart */
-  --background: #f8fafc;
-  --foreground: #0f1111;
-  --card: #ffffff;
-  --card-foreground: #0f1111;
-  --popover: #ffffff;
-  --popover-foreground: #0f1111;
+  color-scheme: dark;
+  /* CommunityCart — global dark theme (red accents unchanged) */
+  --background: #0a0a0a;
+  --foreground: #f0f0f0;
+  --card: #111111;
+  --card-foreground: #f0f0f0;
+  --popover: #1a1a1a;
+  --popover-foreground: #f0f0f0;
   --primary: #b91c1c;
   --primary-foreground: #ffffff;
-  --secondary: #f1f5f9;
-  --secondary-foreground: #0f1111;
-  --muted: #f1f5f9;
-  --muted-foreground: #565959;
+  --secondary: #1a1a1a;
+  --secondary-foreground: #f0f0f0;
+  --muted: #161616;
+  --muted-foreground: #a0a0a0;
   --accent: #dc2626;
   --accent-foreground: #ffffff;
   --destructive: #991b1b;
   --destructive-foreground: #ffffff;
-  --success: #067d62;
-  --success-foreground: #ffffff;
-  --warning: #d97706;
-  --warning-foreground: #0f1111;
-  --border: #e2e8f0;
-  --input: #e2e8f0;
+  --success: #052e16;
+  --success-foreground: #86efac;
+  --warning: #1c1400;
+  --warning-foreground: #fde047;
+  --border: #2a2a2a;
+  --input: #2a2a2a;
   --ring: #b91c1c;
-  --header-bg: #1e1e1e;
-  --header-fg: #ffffff;
-  --nav-bg: #334155;
+  --header-bg: #0a0a0a;
+  --header-fg: #f0f0f0;
+  --nav-bg: #111111;
   --chart-1: #b91c1c;
   --chart-2: #067d62;
   --chart-3: #1d4ed8;
   --chart-4: #c2410c;
   --radius: 0.25rem;
+  --placeholder: #555555;
+  --disabled-foreground: #3a3a3a;
+  --divider: #1f1f1f;
+  --hover-surface: #222222;
+
+  /* Motion system — easing & durations */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-base: 350ms;
+  --duration-slow: 600ms;
+  --duration-enter: 800ms;
 }
 
 .high-contrast {
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #000000;
+  --background: #000000;
+  --foreground: #ffffff;
+  --card: #0a0a0a;
+  --card-foreground: #ffffff;
   --primary: #cc7a00;
   --primary-foreground: #000000;
-  --border: #000000;
-  --muted-foreground: #000000;
+  --border: #ffffff;
+  --muted-foreground: #e5e5e5;
 }
 
 @theme inline {
@@ -108,10 +124,50 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
+    scrollbar-color: #2a2a2a #0a0a0a;
+  }
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
   }
   body {
-    @apply min-h-screen bg-background text-foreground;
+    @apply min-h-screen bg-background text-foreground antialiased;
+    scrollbar-color: #2a2a2a #0a0a0a;
   }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--placeholder);
+  }
+  input:disabled,
+  textarea:disabled {
+    color: var(--disabled-foreground);
+  }
+
+  /* Subtle motion on form controls (respects reduced-motion below) */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    transition:
+      border-color var(--duration-fast) var(--ease-out-quart),
+      box-shadow var(--duration-fast) var(--ease-out-quart),
+      background-color var(--duration-fast) var(--ease-out-quart);
+  }
+}
+
+/* WebKit scrollbars */
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
 }
 
 /* Focus ring utilities */
@@ -125,6 +181,162 @@
 }
 .skip-link:focus {
   @apply top-4;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll-driven motion: `AnimateInViewProvider` adds `.in-view` at 15%
+   intersection. Use `data-animate` (+ optional preset value) on sections,
+   cards, and groups. See `components/animate-in-view-provider.tsx`.
+   -------------------------------------------------------------------------- */
+[data-animate] {
+  will-change: opacity, transform;
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--duration-enter);
+  transition-timing-function: var(--ease-out-expo);
+}
+[data-animate]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+}
+[data-animate].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-animate="fade-up"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(0, 1.25rem, 0);
+}
+[data-animate="fade-up"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-animate="fade"]:not(.in-view) {
+  opacity: 0;
+  transform: none;
+}
+[data-animate="fade"].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+[data-animate="fade-left"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(-1.5rem, 0, 0);
+}
+[data-animate="fade-left"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-animate="fade-right"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(1.5rem, 0, 0);
+}
+[data-animate="fade-right"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-animate="fade-down"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(0, -1.25rem, 0);
+}
+[data-animate="fade-down"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-animate="scale"]:not(.in-view) {
+  opacity: 0;
+  transform: scale(0.94);
+}
+[data-animate="scale"].in-view {
+  opacity: 1;
+  transform: scale(1);
+}
+
+[data-animate="fade-scale"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(0, 0.75rem, 0) scale(0.96);
+}
+[data-animate="fade-scale"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-animate="blur-in"]:not(.in-view) {
+  opacity: 0;
+  transform: translate3d(0, 0.5rem, 0);
+  filter: blur(8px);
+}
+[data-animate="blur-in"].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  filter: blur(0);
+}
+
+/* Stagger children: add `data-animate-stagger` on parent; children inherit delay */
+[data-animate-stagger] > *:nth-child(1) {
+  transition-delay: 0ms;
+}
+[data-animate-stagger] > *:nth-child(2) {
+  transition-delay: 45ms;
+}
+[data-animate-stagger] > *:nth-child(3) {
+  transition-delay: 90ms;
+}
+[data-animate-stagger] > *:nth-child(4) {
+  transition-delay: 135ms;
+}
+[data-animate-stagger] > *:nth-child(5) {
+  transition-delay: 180ms;
+}
+[data-animate-stagger] > *:nth-child(6) {
+  transition-delay: 225ms;
+}
+[data-animate-stagger] > *:nth-child(7) {
+  transition-delay: 270ms;
+}
+[data-animate-stagger] > *:nth-child(8) {
+  transition-delay: 315ms;
+}
+[data-animate-stagger] > *:nth-child(9) {
+  transition-delay: 360ms;
+}
+[data-animate-stagger] > *:nth-child(10) {
+  transition-delay: 405ms;
+}
+[data-animate-stagger] > *:nth-child(11) {
+  transition-delay: 450ms;
+}
+[data-animate-stagger] > *:nth-child(12) {
+  transition-delay: 495ms;
+}
+[data-animate-stagger] > *:nth-child(13) {
+  transition-delay: 540ms;
+}
+[data-animate-stagger] > *:nth-child(14) {
+  transition-delay: 585ms;
+}
+[data-animate-stagger] > *:nth-child(15) {
+  transition-delay: 630ms;
+}
+[data-animate-stagger] > *:nth-child(16) {
+  transition-delay: 675ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-animate],
+  [data-animate].in-view {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+    transition-delay: 0ms !important;
+    will-change: auto;
+  }
 }
 
 /* Scrollbar hide utility - cross-browser */
@@ -143,5 +355,206 @@
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+/* LandingPage.tsx — subtle star twinkle (opacity only, GPU-friendly) */
+@keyframes landing-star-twinkle {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.landing-page__star {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: #fff9e5;
+  box-shadow: 0 0 5px rgba(255, 255, 255, 0.45);
+  animation: landing-star-twinkle var(--star-duration, 2s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+  will-change: opacity;
+  contain: strict;
+}
+
+/* Sign-in modal — overlay + card fade (no transform on open/close) */
+.signin-overlay {
+  background: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+
+.signin-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.signin-overlay.visible.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease 50ms;
+}
+
+.signin-modal {
+  opacity: 0;
+  transition: opacity 350ms ease;
+  pointer-events: none;
+}
+
+.signin-modal.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.signin-modal.visible.is-closing {
+  opacity: 0;
+  transition: opacity 250ms ease;
+  pointer-events: none;
+}
+
+.signin-modal .signin-stagger-head,
+.signin-modal .signin-stagger-divider,
+.signin-modal .signin-stagger-message,
+.signin-modal .signin-stagger-field1,
+.signin-modal .signin-stagger-field2,
+.signin-modal .signin-stagger-captcha,
+.signin-modal .signin-stagger-submit,
+.signin-modal .signin-stagger-link {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.signin-modal .signin-stagger-field1,
+.signin-modal .signin-stagger-field2 {
+  transform: translateY(8px);
+}
+
+.signin-modal .signin-stagger-submit {
+  transform: translateY(6px);
+}
+
+.signin-modal .signin-stagger-link {
+  transform: none;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-head {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 250ms cubic-bezier(0.16, 1, 0.3, 1) 50ms,
+    transform 250ms cubic-bezier(0.16, 1, 0.3, 1) 50ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-divider {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 250ms cubic-bezier(0.16, 1, 0.3, 1) 60ms,
+    transform 250ms cubic-bezier(0.16, 1, 0.3, 1) 60ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-message {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) 80ms,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 80ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-field1 {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) 100ms,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 100ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-field2 {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) 160ms,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 160ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-captcha {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) 180ms,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 180ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-submit {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 220ms cubic-bezier(0.16, 1, 0.3, 1) 220ms,
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1) 220ms;
+}
+
+.signin-modal.visible:not(.is-closing) .signin-stagger-link {
+  opacity: 1;
+  transform: none;
+  transition: opacity 200ms ease 300ms;
+}
+
+.signin-form-error {
+  border-radius: 0.5rem;
+  border: 1px solid #8b0000;
+  background: #1a0000;
+  padding: 0.75rem;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.signin-form-error--show {
+  opacity: 1;
+}
+
+@keyframes signin-submit-opacity-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+.signin-submit-loading {
+  animation: signin-submit-opacity-pulse 1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signin-overlay,
+  .signin-modal {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .signin-overlay.visible.is-closing {
+    transition-delay: 0ms !important;
+  }
+
+  .signin-modal.visible:not(.is-closing) .signin-stagger-head,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-divider,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-message,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-field1,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-field2,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-captcha,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-submit,
+  .signin-modal.visible:not(.is-closing) .signin-stagger-link {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .signin-submit-loading {
+    animation: none !important;
   }
 }

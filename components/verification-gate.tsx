@@ -48,8 +48,8 @@ export function VerificationGate({ onVerified }: VerificationGateProps) {
         style={{ background: "rgba(15, 23, 42, 0.97)" }}
       >
         <div className="text-center">
-          <div className="h-8 w-8 mx-auto mb-4 border-2 border-slate-600 border-t-[#b91c1c] rounded-full animate-spin" />
-          <p className="text-slate-400 text-sm">Initializing security...</p>
+          <div className="mx-auto mb-4 h-8 w-8 animate-spin rounded-full border-2 border-border border-t-[#b91c1c]" />
+          <p className="text-sm text-muted-foreground">Initializing security...</p>
         </div>
       </div>
     )
@@ -93,7 +93,7 @@ export function VerificationGate({ onVerified }: VerificationGateProps) {
         <div className="p-8 space-y-6">
           {/* Header with logo and lock icon */}
           <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-800/50 border border-slate-700/50 overflow-hidden">
+            <div className="inline-flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border border-border bg-secondary">
               {isVerified ? (
                 <ShieldCheck className="h-8 w-8 text-green-400" />
               ) : (
@@ -115,7 +115,7 @@ export function VerificationGate({ onVerified }: VerificationGateProps) {
               >
                 CommunityCart
               </h1>
-              <p className="text-slate-400 text-sm mt-1">St. Louis Small Business Directory</p>
+              <p className="mt-1 text-sm text-muted-foreground">St. Louis Small Business Directory</p>
             </div>
           </div>
 
@@ -129,8 +129,8 @@ export function VerificationGate({ onVerified }: VerificationGateProps) {
           >
             <AlertTriangle className="h-5 w-5 text-amber-400 flex-shrink-0 mt-0.5" />
             <div>
-              <p className="text-sm font-medium text-slate-200">Security Verification Required</p>
-              <p className="text-xs text-slate-400 mt-1">
+              <p className="text-sm font-medium text-foreground">Security Verification Required</p>
+              <p className="mt-1 text-xs text-muted-foreground">
                 Complete the challenge below to verify you are human and access the website.
               </p>
             </div>
@@ -153,14 +153,14 @@ export function VerificationGate({ onVerified }: VerificationGateProps) {
               <ShieldCheck className="h-6 w-6 text-green-400" />
               <div>
                 <p className="text-sm font-semibold text-green-400">Verification Successful</p>
-                <p className="text-xs text-slate-400">Redirecting to website...</p>
+                <p className="text-xs text-muted-foreground">Redirecting to website...</p>
               </div>
             </div>
           )}
 
           {/* Footer */}
           <div className="text-center pt-2">
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               Protected by FBLA Security Standards
             </p>
           </div>

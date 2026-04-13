@@ -28,10 +28,10 @@ export function Hero() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center px-4 pt-24 pb-16 overflow-hidden">
       {/* Background gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-zinc-950 via-zinc-950 to-zinc-900 pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-background via-background to-card" />
 
       {/* Subtle radial glow */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-zinc-800/20 rounded-full blur-3xl pointer-events-none" />
+      <div className="pointer-events-none absolute top-1/4 left-1/2 h-[600px] w-[800px] -translate-x-1/2 rounded-full bg-[#1a1a1a]/40 blur-3xl" />
 
       <div className="relative z-10 max-w-5xl mx-auto text-center">
         {/* Badge */}
@@ -39,15 +39,15 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-800 mb-8"
+          className="mb-8 inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-2"
         >
-          <span className="w-2 h-2 rounded-full bg-emerald-500 pulse-glow" />
-          <span className="text-sm text-zinc-400">Now in Public Beta</span>
+          <span className="h-2 w-2 rounded-full bg-emerald-500 pulse-glow" />
+          <span className="text-sm text-muted-foreground">Now in Public Beta</span>
         </motion.div>
 
         {/* Headline with text mask animation */}
         <h1
-          className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6"
+          className="mb-6 text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl"
           style={{ fontFamily: "var(--font-cal-sans), sans-serif" }}
         >
           <span className="block overflow-hidden">
@@ -57,7 +57,7 @@ export function Hero() {
           </span>
           <span className="block overflow-hidden">
             <motion.span
-              className="block text-zinc-500"
+              className="block text-muted-foreground"
               variants={textRevealVariants}
               initial="hidden"
               animate="visible"
@@ -73,7 +73,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.5 }}
-          className="text-lg sm:text-xl text-zinc-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+          className="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-muted-foreground sm:text-xl"
         >
           The modern platform for teams who ship fast. Built for scale, designed for speed. Everything you need to
           build, deploy, and grow.
@@ -88,7 +88,7 @@ export function Hero() {
         >
           <Button
             size="lg"
-            className="shimmer-btn bg-white text-zinc-950 hover:bg-zinc-200 rounded-full px-8 h-12 text-base font-medium shadow-lg shadow-white/10"
+            className="h-12 rounded-full bg-[#b91c1c] px-8 text-base font-medium text-white shadow-lg shadow-black/30 hover:bg-[#a01818]"
           >
             Start Building
             <ArrowRight className="ml-2 w-4 h-4" />
@@ -96,7 +96,7 @@ export function Hero() {
           <Button
             variant="outline"
             size="lg"
-            className="rounded-full px-8 h-12 text-base font-medium border-zinc-800 text-zinc-300 hover:bg-zinc-900 hover:text-white hover:border-zinc-700 bg-transparent"
+            className="h-12 rounded-full border border-border bg-transparent px-8 text-base font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
           >
             View Demo
           </Button>
@@ -121,13 +121,13 @@ export function Hero() {
                 <img
                   src={avatar || "/placeholder.svg"}
                   alt=""
-                  className="w-10 h-10 rounded-full border-2 border-zinc-950 object-cover"
+                  className="h-10 w-10 rounded-full border-2 border-background object-cover"
                 />
               </motion.div>
             ))}
           </div>
-          <p className="text-sm text-zinc-500">
-            Trusted by <span className="text-zinc-300 font-medium">2,000+</span> teams worldwide
+          <p className="text-sm text-muted-foreground">
+            Trusted by <span className="font-medium text-foreground">2,000+</span> teams worldwide
           </p>
         </motion.div>
       </div>
