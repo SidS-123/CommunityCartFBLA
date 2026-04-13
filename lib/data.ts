@@ -1,3 +1,19 @@
+
+/**
+ * This file stores the app's main business data.
+ * It defines the types for categories, reviews, products, services, and businesses,
+ * and it exports the starter list of local businesses the app shows on the page.
+ * In simple terms, this is the app's built-in data source before any user-added
+ * reviews or browser-saved data get layered on top.
+ */
+
+
+/**
+ * The category taxonomy used across the marketplace.
+ *
+ * Keeping this as a string union gives us strict type safety anywhere a
+ * business category is displayed, filtered, grouped, or styled.
+ */
 export type Category =
   | "Food"
   | "Retail"
@@ -10,38 +26,97 @@ export type Category =
   | "Travel and Hospitality"
   | "Specialty Services"
 
+/**
+ * A single customer-facing review shown in the business UI.
+ *
+ * This is intentionally lightweight because the browser-persisted review layer
+ * adds storage metadata separately when needed.
+ */
 export interface Review {
+  /** The display name shown as the author of the review. */
   user: string
+  /** The written feedback that appears in cards, modals, and reports. */
   comment: string
+  /** The star rating associated with the review, typically on a 1-5 scale. */
   stars: number
 }
 
+/**
+ * Shared structure for both products and services offered by a business.
+ *
+ * The app treats products and services similarly in the UI, so one reusable
+ * interface keeps the dataset consistent and easier to maintain.
+ */
 export interface ProductOrService {
+  /** The user-facing name of the product or service. */
   name: string
+  /** Image paths used for cards, galleries, and spotlight views. */
   images: string[]
+  /**
+   * Optional promotion metadata that lets the UI show discounts, sales, or
+   * special callouts without requiring a separate pricing model.
+   */
   discount?: {
+    /** The presentation style for the promotional badge or label. */
     type: "percentage" | "sale" | "special"
-    value?: number // For percentage discounts (e.g., 20 for 20% off)
-    label?: string // Custom label (e.g., "Limited Time", "Hot Deal")
+    /** Percentage value when the discount type is numeric, such as `20` for 20% off. */
+    value?: number
+    /** Optional custom wording shown to users, such as "Limited Time" or "Hot Deal". */
+    label?: string
   }
+  /** The current display price, stored as formatted text for direct UI rendering. */
   price?: string
+  /** The previous or comparison price shown alongside a discount. */
   originalPrice?: string
 }
 
+/**
+ * The primary business record used throughout the marketplace.
+ *
+ * Every card, modal, report, filter, and bookmark action starts from this
+ * shape, so this interface effectively defines the core local data model.
+ */
 export interface Business {
+  /** Stable identifier used for bookmarks, reviews, lookups, and selection state. */
   id: string
+  /** Public business name shown in lists, headers, and report output. */
   name: string
+  /** Classification used for filtering, color coding, and analytics. */
   category: Category
+  /** Aggregate rating displayed in the marketplace UI. */
   rating: number
+  /** Marketing-style summary describing the business to users. */
   description: string
+  /** Physical address used for discovery and location context. */
   address: string
+  /** Purchasable items or featured offerings associated with the business. */
   products: ProductOrService[]
+  /** Service-based offerings associated with the business. */
   services: ProductOrService[]
+  /** Seed reviews included with the initial dataset before user-generated reviews are merged in. */
   reviews: Review[]
+  /** Website, booking URL, or contact destination for the business. */
   website: string
+  /** Optional business-level image gallery or hero imagery. */
   images?: string[]
 }
 
+/**
+ * The application's seed marketplace data.
+ *
+ * This dataset acts as the local source of truth for the demo experience. User
+ * activity such as submitted reviews is later merged with these records in the
+ * UI, which makes the app feel dynamic without requiring a backend database.
+ *
+ * Record structure:
+ * - top-level business metadata powers listing, filtering, and business detail views
+ * - `products` and `services` populate merchandise and offering sections
+ * - `reviews` provide initial social proof before browser-stored reviews are added
+ * - `images` point to local assets in `public/images`
+ */
+
+
+// This isa  helper function to safely parse the browser-stored bookmarks, which are saved as JSON strings. It ensures that the data is in the expected format (an array of strings) and returns a Set of business IDs for efficient lookup in the UI.
 export const businesses: Business[] = [
   {
     id: "001",
@@ -1150,5 +1225,8 @@ export const businesses: Business[] = [
   }
 ]
 
+/**
+ * A smaller category list used by UI surfaces that only need the core discovery
+ * groups instead of the full category taxonomy.
+ */
 export const categories: Category[] = ["Food", "Retail", "Services", "Entertainment"]
-

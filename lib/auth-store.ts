@@ -17,7 +17,10 @@ const USERS_KEY = 'stl-users'
 const SESSION_KEY = 'stl-session'
 
 export const authStore = {
-  // User management
+  // This store keeps the authentication demo self-contained in the browser.
+  // It mirrors a real auth layer without requiring a backend service.
+
+  // Array that persists user records. In a real app, this would be a database and the  passwords would be hashed, but this is just for demonstration purposes.
   getAllUsers: (): User[] => {
     if (typeof window === 'undefined') return []
     const stored = localStorage.getItem(USERS_KEY)
@@ -62,7 +65,8 @@ export const authStore = {
     }
   },
 
-  // Session management
+  // Session state is stored separately so refreshes can restore the signed-in
+  // experience without re-creating the user record.
   setSession: (user: User): void => {
     if (typeof window === 'undefined') return
     const session: Session = {
@@ -70,7 +74,7 @@ export const authStore = {
       loginTime: new Date().toISOString(),
     }
     localStorage.setItem(SESSION_KEY, JSON.stringify(session))
-    // Dispatch custom event to notify all useAuth instances in this tab
+    // A custom event keeps all auth-aware components in sync within the same tab.
     window.dispatchEvent(new CustomEvent('auth-state-changed', { detail: { session } }))
   },
 
@@ -83,11 +87,13 @@ export const authStore = {
   clearSession: (): void => {
     if (typeof window === 'undefined') return
     localStorage.removeItem(SESSION_KEY)
-    // Dispatch custom event to notify all useAuth instances in this tab
+    // Mirror the sign-out event for same-tab listeners as well.
     window.dispatchEvent(new CustomEvent('auth-state-changed', { detail: { session: null } }))
   },
 
   loginUser: (email: string, password: string): User => {
+    // Verification is enforced before login so only validated accounts can
+    // contribute reviews or save marketplace activity.
     const user = authStore.getUserByEmail(email)
     if (!user) {
       throw new Error('Email or password is incorrect.')

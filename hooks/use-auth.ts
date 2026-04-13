@@ -7,7 +7,8 @@ export function useAuth() {
   const [session, setSession] = useState<Session | null>(null)
   const [isLoading, setIsLoading] = useState(true)
 
-  // Load session on mount and listen for storage changes
+  // This hook bridges React state with the browser-based auth store, including
+  // same-tab and cross-tab session updates.
   useEffect(() => {
     const loadSession = () => {
       if (typeof window !== 'undefined') {
@@ -19,14 +20,14 @@ export function useAuth() {
     loadSession()
     setIsLoading(false)
 
-    // Listen for storage changes (login/logout from other tabs)
+    // Storage events cover login/logout changes that happen in a different tab.
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'stl-session') {
         loadSession()
       }
     }
 
-    // Listen for custom auth state changes (same tab)
+    // Custom events cover auth changes triggered inside the current tab.
     const handleAuthChange = (e: CustomEvent<{ session: Session | null }>) => {
       setSession(e.detail.session)
     }
@@ -49,13 +50,13 @@ export function useAuth() {
   }
 
   const login = useCallback(async (email: string, password: string): Promise<User> => {
-    // authStore.loginUser calls setSession which dispatches the auth-state-changed event
+    // authStore.loginUser triggers session persistence and UI synchronization.
     const user = authStore.loginUser(email, password)
     return user
   }, [])
 
   const logout = useCallback((): void => {
-    // authStore.clearSession dispatches the auth-state-changed event
+    // Clearing the session also notifies every mounted auth consumer.
     authStore.clearSession()
   }, [])
 

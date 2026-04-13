@@ -14,13 +14,14 @@ export function useReviews(businessId: string) {
   const [reviews, setReviews] = useState<Review[]>([])
   const [isLoading, setIsLoading] = useState(true)
 
-  // Load reviews from localStorage on mount
+  // This hook isolates review persistence so any page or modal can read
+  // business-specific feedback from the same browser-based source of truth.
   useEffect(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEY)
       const allReviews: StoredReview[] = stored ? JSON.parse(stored) : []
       
-      // Filter reviews for this specific business and convert to Review[]
+      // Strip storage-only metadata before exposing reviews to the UI.
       const businessReviews = allReviews
         .filter((r) => r.businessId === businessId)
         .map(({ businessId, timestamp, ...review }) => review)
@@ -38,7 +39,7 @@ export function useReviews(businessId: string) {
       const stored = localStorage.getItem(STORAGE_KEY)
       const allReviews: StoredReview[] = stored ? JSON.parse(stored) : []
       
-      // Add new review with metadata
+      // Persist metadata used for analytics while keeping the returned type simple.
       const newStoredReview: StoredReview = {
         ...review,
         businessId,
@@ -48,7 +49,7 @@ export function useReviews(businessId: string) {
       allReviews.push(newStoredReview)
       localStorage.setItem(STORAGE_KEY, JSON.stringify(allReviews))
       
-      // Update local state - add to beginning for "most recent" sorting
+      // New reviews are prepended so the latest feedback appears first.
       setReviews([review, ...reviews])
     } catch (error) {
       console.error("[v0] Error saving review to localStorage:", error)
